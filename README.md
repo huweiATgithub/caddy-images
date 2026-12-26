@@ -1,7 +1,17 @@
 # Custom Caddy images
 
 A central repository for small, pinned extensions of the official Caddy container.
-The first image is `ghcr.io/huweiatgithub/caddy-s3`, targeting **linux/amd64**.
+Both images target **linux/amd64**.
+
+- `ghcr.io/huweiatgithub/caddy-s3` uses the S3 plugin described below.
+- `ghcr.io/huweiatgithub/caddy-gcs:2.11.9` uses
+  [caddy-storage-gcs v0.1.0](https://github.com/hillgatehq/caddy-storage-gcs/tree/051ed1a9a260547f8dcd84e6fdf141ab27d0ca12).
+  Set `storage gcs <bucket>` in the [global options](images/caddy-gcs/Caddyfile).
+  Use a dedicated private bucket with no prefix and Application Default Credentials.
+  On Compute Engine, grant the attached service account Storage Object User on
+  the bucket. The [GCS workflow](.github/workflows/caddy-gcs.yml) publishes the
+  [checked-in pins](images/caddy-gcs/image.json) separately. Update its Dockerfile
+  and manifest together. The upstream-tag workflow below applies to S3 only.
 
 ## caddy-s3
 

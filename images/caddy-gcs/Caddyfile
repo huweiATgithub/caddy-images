@@ -1,0 +1,7 @@
+{
+	storage gcs caddy-ci-adapt-only
+}
+
+:8080 {
+	respond "caddy-gcs acceptance"
+}
