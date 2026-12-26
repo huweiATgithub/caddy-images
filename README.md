@@ -8,8 +8,12 @@ Both images target **linux/amd64**.
   [caddy-storage-gcs v0.1.0](https://github.com/hillgatehq/caddy-storage-gcs/tree/051ed1a9a260547f8dcd84e6fdf141ab27d0ca12).
   Set `storage gcs <bucket>` in the [global options](images/caddy-gcs/Caddyfile).
   Use a dedicated private bucket with no prefix and Application Default Credentials.
-  On Compute Engine, grant the attached service account Storage Object User on
-  the bucket. The [GCS workflow](.github/workflows/caddy-gcs.yml) publishes the
+  On Compute Engine, set the VM's [OAuth access scope](https://docs.cloud.google.com/compute/docs/access/service-accounts)
+  to `cloud-platform` and grant its attached service account
+  [`roles/storage.objectUser`](https://docs.cloud.google.com/storage/docs/access-control/iam-roles)
+  only on the certificate bucket. With `devstorage.read_write`, lock metadata
+  updates can fail with HTTP 403 even when certificate issuance and reuse succeed.
+  The [GCS workflow](.github/workflows/caddy-gcs.yml) publishes the
   [checked-in pins](images/caddy-gcs/image.json) separately. Update its Dockerfile
   and manifest together. The upstream-tag workflow below applies to S3 only.
 
